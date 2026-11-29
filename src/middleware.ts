@@ -33,7 +33,11 @@ export default async function middleware(req: NextRequest) {
 
   // The homepage uses React; static subpages still use locale query parameters.
   let response: NextResponse;
-  if (pathname === "/") {
+  if (pathname === "/" && req.nextUrl.hostname === "ai-brain-chi.vercel.app") {
+    const url = req.nextUrl.clone();
+    url.pathname = "/fr/ai-brain";
+    response = NextResponse.rewrite(url);
+  } else if (pathname === "/") {
     response = NextResponse.next();
   } else if (pathname === "/fr" || pathname === "/en") {
     const url = req.nextUrl.clone();
